@@ -74,6 +74,14 @@ The [33-sector pixel analysis](pixel33/README.md) compares the same 129 primary 
 
 The six-sector comparison above tests where the light was lost. The expanded analysis tests how much the loss changed over time. [Statistics](pixel33/results/summary.csv) · [Reproduction](pixel33/README.md#reproduction)
 
+## How well can we distinguish the two positions?
+
+[Testing the official TESS pixel response functions](prf33/README.md) showed no consistent improvement in secondary pixel predictions. None of the seven models established that the secondary dip deepened over time.
+
+In an [injection and recovery test](injection/README.md), we added synthetic dips at either position in 1,026 off-eclipse windows and grouped repeated events into 264 sector and phase combinations. The Gaussian fit recovered all 264 groups per position at primary strength. At secondary strength it identified 245/264 (92.8%) at TIC 300013485 and 241/264 (91.3%) at TIC 300013489.
+
+**These recovery fractions do not give the probability that TIC 300013485 is the source.** With a threshold for withholding ambiguous decisions calibrated on uninjected data, all three methods favored 485 in all 33 sectors at primary. At secondary, 13–22 sectors favored 485 depending on the method. The tracking model favored 489 in sector 5. The test cannot exclude a closer unresolved source.
+
 ## What would change this interpretation?
 
 The strongest test would be to measure the two catalog positions separately during both dips. If only TIC 300013489 fades, the proposed source attribution would need revision. If both dips occur near TIC 300013485, a closer unresolved source could still contribute. I particularly welcome independent reductions using a different pixel model and references that connect the earlier candidate to either position.
