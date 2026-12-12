@@ -12,9 +12,26 @@ In an eclipsing binary, two stars take turns blocking part of each other’s lig
 
 ## Prior work and the question
 
-Jamila Serena Taaki (2024), [*Signal models and computational methods for robust exoplanet detection*](https://hdl.handle.net/2142/125605), University of Illinois Urbana-Champaign, [Table A.3](https://www.ideals.illinois.edu/items/132684/bitstreams/440088/data.pdf#page=217), lists a 5.22-day planet candidate in TIC **300013489**. Its reported epoch differs by about 2.7 hours from the prediction here. The relationship between these signals is uncertain.
+**The TESS pipeline already detected this signal.** The question here is where the two dips originate and whether one eclipsing system could account for both.
+
+Taaki registered [TIC 300013489.01 on ExoFOP](https://exofop.ipac.caltech.edu/tess/target.php?id=300013489) on 9 December 2022 as a planet candidate with a period of 5.22 ± 0.05 days. Jamila Serena Taaki (2024), [*Signal models and computational methods for robust exoplanet detection*](https://hdl.handle.net/2142/125605), University of Illinois Urbana-Champaign, [Table A.3](https://www.ideals.illinois.edu/items/132684/bitstreams/440088/data.pdf#page=217), lists a 5.22-day planet candidate in TIC **300013489**. The registered epoch (BJD 2459040.63 ± 0.05 days) differs from our prediction by about 2.60 hours. The similar periods and timing suggest a possible match, though the association remains uncertain.
 
 Could both dips arise near TIC **300013485**, about 22.5 arcseconds away? The reference position is Gaia DR3 5280724172322159872, RA 107.021803°, Dec −67.659779°. An unresolved neighbor could produce similar data.
+
+### Comparison with the TESS pipeline
+
+The [SPOC Data Validation report for sectors 1–96 (XML)](https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast%3ATESS%2Fproduct%2Ftess2018206190142-s0001-s0096-0000000300013489-01071_dvr.xml) records two relevant threshold crossing events (TCEs) for TIC 300013489. A TCE flags a signal for review. Its physical cause requires further evidence.
+
+| Signal | Fitted period (days) | Difference-image centroid offset from target |
+|---|---:|---:|
+| TCE 1 · deeper dip | 5.2145156 ± 0.0000043 | 21.0 ± 2.5 arcsec |
+| TCE 2 · shallower dip | 5.2145305 ± 0.0000161 | 20.9 ± 5.6 arcsec |
+
+Both offsets point northeast toward TIC 300013485. The weak-secondary search for TCE 1 also peaks 2.6937 days after the primary (phase 0.5166). That search and TCE 2 use the same observations.
+
+### Scope of a separate reduction
+
+A separate Claude-assisted analysis of the same 39 TESS files reported a period of 5.2145211 days and secondary phase 0.5165. Its pixel fits favored TIC 300013485 in 25/25 primary and 18/22 secondary images, compared with 19/22 secondary images in the analysis below. This checks sensitivity to the reduction method. It did not repeat target screening, the phase randomization test or the orbital fits. The separate code is outside this repository.
 
 ![Folded blended light curves and aligned difference images with independent scales](results/signal.png)
 
@@ -39,6 +56,8 @@ Phase measures the fraction of a cycle since the primary dip. Phase 0.5 is halfw
 - **Position.** Gaussian weights of width 16 arcseconds favor TIC 300013485 over TIC 300013489 for 25/25 primary and 19/22 secondary images. The secondary count falls to 17/22 for 21 arcseconds. These are related measurements. The interpolated peak positions do not establish an astrometric error radius.
 - **Interpretation.** Two uniform disks on an eccentric orbit fit better than the circular case under the same depth constraint. The primary depth constraint (0.178 ± 0.020 in fractional flux) comes from these same data. Radius ratios are degenerate. The infrared comparison samples only 21 and 20 points near the two predicted centers and depends on window width.
 - **Selection.** An exploratory screen began with 1,000 Sector 1 targets. After removing 21 planet host or TOI matches and 15 further binary matches, 964 remained. This package reproduces the selected target follow-up. It does not rerun that screen or the literature search.
+
+Gaia DR3 5280724172322159872 has RUWE 9.32 and an image multi-peak fraction of 69%. These diagnostics warrant caution when interpreting a single-source position or brightness. They cannot establish a 5.21-day binary.
 
 ## What would change this interpretation?
 
