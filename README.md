@@ -6,6 +6,10 @@
 
 Across 33 sectors, the fitted period is **5.2145196 days**. The shallower dip follows the midpoint between deeper dips by about two hours. The [depth and position tests](depth_offset/README.md) show that the relationship depends on how the measurements are made. An intrinsic increase in secondary depth remains unconfirmed.
 
+> **12 December 2026 · Submitted to VSX for review**
+>
+> I submitted TIC 300013485 (2MASS J07080524-6739355) to the [AAVSO International Variable Star Index (VSX)](https://vsx.aavso.org/vsx/) as an eclipsing binary candidate. Light from neighboring stars leaves both the source of the signal and its intrinsic amplitude uncertain.
+
 ## Why two stars appear in this analysis
 
 Every 5.21 days the light measured around **TIC 300013489** dips, then dips again more gently about 2 hours past the halfway point to the next cycle. The TESS aperture collects light from several stars. Its catalog label tells us where to retrieve the observations, but the star that faded could be a neighbor.
