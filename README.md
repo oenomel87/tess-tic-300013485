@@ -59,13 +59,28 @@ Phase measures the fraction of a cycle since the primary dip. Phase 0.5 is halfw
 
 Gaia DR3 5280724172322159872 has RUWE 9.32 and an image multi-peak fraction of 69%. These diagnostics warrant caution when interpreting a single-source position or brightness. They cannot establish a 5.21-day binary.
 
+## Did the secondary dip deepen?
+
+The [33-sector pixel analysis](pixel33/README.md) compares the same 129 primary and 129 secondary windows across extraction methods. We divided the mean secondary light loss by the mean primary light loss in each sector, then averaged these ratios over 25 earlier and eight later sectors.
+
+| Measurement | 2018–21 | 2024–25 | 95% bootstrap interval for change |
+|---|---:|---:|---:|
+| Original TESS aperture | 0.161 | 0.290 | +0.045 to +0.211 |
+| TIC 300013485 in a three-source fit | 0.233 | 0.214 | −0.066 to +0.029 |
+
+**The apparent increase depends on how neighboring light is handled.** The secondary dip appears in both intervals, but the data do not establish that it deepened at TIC 300013485 itself. The three-source fit approximates the detector response, so a real change remains possible.
+
+![Secondary profiles and changes in the secondary-to-primary ratio across extraction methods](pixel33/results/comparison.png)
+
+The six-sector comparison above tests where the light was lost. The expanded analysis tests how much the loss changed over time. [Statistics](pixel33/results/summary.csv) · [Reproduction](pixel33/README.md#reproduction)
+
 ## What would change this interpretation?
 
 The strongest test would be to measure the two catalog positions separately during both dips. If only TIC 300013489 fades, the proposed source attribution would need revision. If both dips occur near TIC 300013485, a closer unresolved source could still contribute. I particularly welcome independent reductions using a different pixel model and references that connect the earlier candidate to either position.
 
 ## Reproduce the follow-up
 
-To rerun the measurements, use a clean directory with Python 3.9. The fetch step contacts MAST and IRSA and requires about 360 MiB of input storage.
+For the original analysis, use a clean directory with Python 3.9. The [33-sector extension](pixel33/README.md#reproduction) runs separately. The fetch step contacts MAST and IRSA and requires about 360 MiB of input storage.
 
 ```sh
 python3 -m venv .venv
