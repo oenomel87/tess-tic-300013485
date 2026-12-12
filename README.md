@@ -4,6 +4,12 @@
 
 **Citizen science research note, 12 December 2026.** I welcome independent tests of the source position, corrections and references to earlier identifications. The proposed eclipsing binary classification remains provisional. I make no priority claim.
 
+## Why two stars appear in this analysis
+
+Every 5.21 days the light measured around **TIC 300013489** dips, then dips again more gently about 2 hours past the halfway point to the next cycle. The TESS aperture collects light from several stars. Its catalog label tells us where to retrieve the observations, but the star that faded could be a neighbor.
+
+In an eclipsing binary, two stars take turns blocking part of each other’s light. The two dips can differ in depth because the stars can have different surface brightnesses and overlap by different amounts. Here, the light lost during both dips appears strongest near **TIC 300013485**. The two catalog entries identify positions being compared. They are not the proposed two components of the binary.
+
 ## Prior work and the question
 
 Jamila Serena Taaki (2024), [*Signal models and computational methods for robust exoplanet detection*](https://hdl.handle.net/2142/125605), University of Illinois Urbana-Champaign, [Table A.3](https://www.ideals.illinois.edu/items/132684/bitstreams/440088/data.pdf#page=217), lists a 5.22-day planet candidate in TIC **300013489**. Its reported epoch differs by about 2.7 hours from the prediction here. The relationship between these signals is uncertain.
@@ -12,7 +18,19 @@ Could both dips arise near TIC **300013485**, about 22.5 arcseconds away? The re
 
 ![Folded blended light curves and aligned difference images with independent scales](results/signal.png)
 
-The white circle marks the proposed source and the orange cross the TESS target. The figure uses an initial period of 5.21453 days. The timing fit below uses native two-minute samples.
+**Top row.** Each color represents an observing interval. To see whether the pattern repeats, the plot overlays cycles using the initial period of 5.21453 days. Zero hours marks each predicted dip center. The vertical scales differ. The [event table](results/events.csv) gives mean deficits of **0.434%** and **0.081%** across the two sets of 2.5-hour windows. These percentages refer to the combined light in the aperture. Light from neighboring stars can dilute the apparent depth.
+
+**Bottom row.** For each event, we estimated the usual brightness of each pixel from measurements before and after the dip, then subtracted the in-dip image. Yellow marks the largest loss of light. The white circle marks TIC 300013485 and the orange cross marks TIC 300013489. Compare the position of the bright patch across the two panels. Each panel has its own color scale.
+
+## How the measurements were made
+
+| Question | Data used | What to check |
+|---|---|---|
+| How deep are the dips? | [Ten-minute bins](results/events.csv), 132 primary and 130 secondary windows | Average `pdc_pct` separately for phase 0 and 0.517. |
+| When do they occur? | [Two-minute samples](results/native_events.csv), 129 primary and 130 secondary windows | Stricter coverage around each event excluded three primary windows. The timing fit refines the period used in the figure. |
+| Where does the light disappear? | [Pixel measurements](results/location.csv) from sectors 1, 4, 8, 27, 31 and 87, covering 25 primary and 22 secondary windows | Compare `485_16` with `489_16` in each row. The larger value indicates a stronger match at that position for a 16-arcsecond Gaussian width. |
+
+Phase measures the fraction of a cycle since the primary dip. Phase 0.5 is halfway to the next primary. We used 0.517 to center the secondary windows. A separate [scan of trial phases](results/phase_scan.csv) peaked at 0.515. The [timing estimates](results/timing.csv) come from fitting the profiles within those windows. BTJD is the barycentric Julian date in TDB minus 2,457,000 days.
 
 ## Evidence and limits
 
@@ -21,6 +39,10 @@ The white circle marks the proposed source and the orange cross the TESS target.
 - **Position.** Gaussian weights of width 16 arcseconds favor TIC 300013485 over TIC 300013489 for 25/25 primary and 19/22 secondary images. The secondary count falls to 17/22 for 21 arcseconds. These are related measurements. The interpolated peak positions do not establish an astrometric error radius.
 - **Interpretation.** Two uniform disks on an eccentric orbit fit better than the circular case under the same depth constraint. The primary depth constraint (0.178 ± 0.020 in fractional flux) comes from these same data. Radius ratios are degenerate. The infrared comparison samples only 21 and 20 points near the two predicted centers and depends on window width.
 - **Selection.** An exploratory screen began with 1,000 Sector 1 targets. After removing 21 planet host or TOI matches and 15 further binary matches, 964 remained. This package reproduces the selected target follow-up. It does not rerun that screen or the literature search.
+
+## What would change this interpretation?
+
+The strongest test would be to measure the two catalog positions separately during both dips. If only TIC 300013489 fades, the proposed source attribution would need revision. If both dips occur near TIC 300013485, a closer unresolved source could still contribute. I particularly welcome independent reductions using a different pixel model and references that connect the earlier candidate to either position.
 
 ## Reproduce the follow-up
 
@@ -56,5 +78,9 @@ Generated files are in `output/` and `output/validation/`. The reference tables 
 ## Data and disclosure
 
 TESS is funded by NASA’s Science Mission Directorate. [MAST](https://archive.stsci.edu/missions-and-data/tess/) supplies SPOC products. [IRSA](https://irsa.ipac.caltech.edu/) supplies NASA-funded WISE (UCLA and JPL/Caltech) and NEOWISE (JPL/Caltech) data. Additional checks include [Gaia DR3](https://gea.esac.esa.int/archive/), [TESS EBs](https://tessebs.villanova.edu/0300013485) and [VSX via VizieR](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/vsx/vsx). Catalog non-matches cannot establish novelty.
+
+### AI assistance
+
+**Model label reported by the project author** — `6.3 Astra`
 
 ChatGPT and Codex assisted extensively with data acquisition, coding, statistical analysis, literature searches, interpretation and writing. This independent work has not undergone peer review.
