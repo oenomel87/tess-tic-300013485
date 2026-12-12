@@ -4,6 +4,8 @@
 
 **Citizen science research note, 12 December 2026.** I welcome independent tests of the source position, corrections and references to earlier identifications. The proposed eclipsing binary classification remains provisional. I make no priority claim.
 
+Across 33 sectors, the fitted period is **5.2145196 days**. The shallower dip follows the midpoint between deeper dips by about two hours. The [depth and position tests](depth_offset/README.md) show that the relationship depends on how the measurements are made. An intrinsic increase in secondary depth remains unconfirmed.
+
 ## Why two stars appear in this analysis
 
 Every 5.21 days the light measured around **TIC 300013489** dips, then dips again more gently about 2 hours past the halfway point to the next cycle. The TESS aperture collects light from several stars. Its catalog label tells us where to retrieve the observations, but the star that faded could be a neighbor.
@@ -16,7 +18,7 @@ In an eclipsing binary, two stars take turns blocking part of each other’s lig
 
 Taaki registered [TIC 300013489.01 on ExoFOP](https://exofop.ipac.caltech.edu/tess/target.php?id=300013489) on 9 December 2022 as a planet candidate with a period of 5.22 ± 0.05 days. Jamila Serena Taaki (2024), [*Signal models and computational methods for robust exoplanet detection*](https://hdl.handle.net/2142/125605), University of Illinois Urbana-Champaign, [Table A.3](https://www.ideals.illinois.edu/items/132684/bitstreams/440088/data.pdf#page=217), lists a 5.22-day planet candidate in TIC **300013489**. The registered epoch (BJD 2459040.63 ± 0.05 days) differs from our prediction by about 2.60 hours. The similar periods and timing suggest a possible match, though the association remains uncertain.
 
-Could both dips arise near TIC **300013485**, about 22.5 arcseconds away? The reference position is Gaia DR3 5280724172322159872, RA 107.021803°, Dec −67.659779°. An unresolved neighbor could produce similar data.
+Could both dips arise near TIC **300013485**, about 22.5 arcseconds away? The reference position is Gaia DR3 5280724172322159872, RA 107.021803°, Dec −67.659779°.
 
 ### Comparison with the TESS pipeline
 
@@ -80,11 +82,19 @@ The six-sector comparison above tests where the light was lost. The expanded ana
 
 In an [injection and recovery test](injection/README.md), we added synthetic dips at either position in 1,026 off-eclipse windows and grouped repeated events into 264 sector and phase combinations. The Gaussian fit recovered all 264 groups per position at primary strength. At secondary strength it identified 245/264 (92.8%) at TIC 300013485 and 241/264 (91.3%) at TIC 300013489.
 
-**These recovery fractions do not give the probability that TIC 300013485 is the source.** With a threshold for withholding ambiguous decisions calibrated on uninjected data, all three methods favored 485 in all 33 sectors at primary. At secondary, 13–22 sectors favored 485 depending on the method. The tracking model favored 489 in sector 5. The test cannot exclude a closer unresolved source.
+**These recovery fractions do not give the probability that TIC 300013485 is the source.** With a threshold for withholding ambiguous decisions calibrated on uninjected data, all three methods favored 485 in all 33 sectors at primary. At secondary, 13–22 sectors favored 485 depending on the method. The tracking model favored 489 in sector 5.
+
+## Do deeper secondary dips appear closer to the primary?
+
+[Combining all 33 sectors](depth_offset/results/stacked.csv) gives a separation of 3.10 arcseconds between the best-fitting primary and secondary positions. The signed east offset of the secondary relative to the primary was +5.38, +2.56 and −0.46 arcseconds in successive observing intervals. These image measurements do not establish physical motion.
+
+![Signed east offset and separation versus secondary depth](depth_offset/results/depth_offset.png)
+
+Deeper dips tended to have smaller east offsets. The association with total separation was weaker and its bootstrap range included zero. **The eastward association weakened substantially when depth and position came from separate events.** Errors shared by the two measurements could contribute to the trend. See the [split-event and injection tests](depth_offset/README.md).
 
 ## What would change this interpretation?
 
-The strongest test would be to measure the two catalog positions separately during both dips. If only TIC 300013489 fades, the proposed source attribution would need revision. If both dips occur near TIC 300013485, a closer unresolved source could still contribute. I particularly welcome independent reductions using a different pixel model and references that connect the earlier candidate to either position.
+The strongest test would be to measure the two catalog positions separately during both dips. If only TIC 300013489 fades, the proposed source attribution would need revision. I particularly welcome independent reductions using a different pixel model and references that connect the earlier candidate to either position.
 
 ## Reproduce the follow-up
 

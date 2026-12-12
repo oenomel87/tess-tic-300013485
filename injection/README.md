@@ -10,7 +10,7 @@ We tested identification between two known positions at known times. We injected
 | 1.4 electrons/s | 245/264 | 241/264 |
 | 0.7 electrons/s | 192/264 | 202/264 |
 
-At secondary strength the individual event rates were 85.0% and 77.1%. Group recovery intervals from 10,000 sector resamples were 89.4–95.8% and 87.5–94.7%. The test assumes a single varying source. Other unresolved stars and a blind period search are outside its scope.
+At secondary strength the individual event rates were 85.0% and 77.1%. Group recovery intervals from 10,000 sector resamples were 89.4–95.8% and 87.5–94.7%. The test assumes a single varying source. The experiment uses a known period and does not test blind period recovery.
 
 ![Left, simulated recovery by strength. Right, real secondary decisions for 485, undecided and 489](results/recovery.png)
 
